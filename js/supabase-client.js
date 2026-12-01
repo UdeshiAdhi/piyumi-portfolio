@@ -1,0 +1,33 @@
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
+
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+
+/* ---- helpers used by public site and admin ---- */
+
+export function publicUrl(bucket, path) {
+  if (!path) return "";
+  if (path.startsWith("http")) return path;
+  return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+}
+
+/* signed URL for private bucket (documents) */
+export async function signedUrl(path, expiresIn = 3600) {
+  if (!path) return "";
+  const { data, error } = await supabase.storage
+    .from("documents").createSignedUrl(path, expiresIn);
+  if (error) { console.error(error); return ""; }
+  return data.signedUrl;
+}
+
+export function pathFromUrl(url) {
+  // extracts the object key from a public URL or signed URL
+  try {
+    const u = new URL(url);
+    const parts = u.pathname.split("/storage/v1/object/");
+    if (parts.length < 2) return null;
+    return parts[1].replace(/^public\//, "").replace(/^sign\//, "");
+  } catch { return null; }
+}
