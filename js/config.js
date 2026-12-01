@@ -2,7 +2,7 @@
    CONFIG — safe to commit. The anon key is PUBLIC by design.
    NEVER put the service_role key here.
    ========================================================== */
-export const SUPABASE_URL = "https://YOUR-PROJECT-REF.supabase.co";
+export const SUPABASE_URL = "https://wivbzfublcjijaslqwzx.supabase.co";
 export const SUPABASE_ANON_KEY = "sb_publishable_keKcgEK8TCoDa4fAeOqLww_7VDW5cVb";
 
 /* Upload limits (must match Supabase dashboard settings) */
