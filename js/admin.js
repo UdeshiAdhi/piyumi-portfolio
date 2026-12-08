@@ -75,6 +75,7 @@ function showDashboard(user) {
   $("#adminAvatar").textContent = (user.email || "A")[0].toUpperCase();
   Promise.all([
     loadStats(), loadRecentMessages(),
+    loadEducation(), loadExperience(),
     loadProjects(), loadResearch(), loadDocuments(),
     loadLogos(), loadTools(), loadCV(),
     loadProfile(), loadSkills(), loadMessages(),
@@ -134,9 +135,17 @@ $("#pwToggle").addEventListener("click", () => {
    PANEL NAVIGATION
    ============================================================ */
 const panelTitles = {
-  overview: "Overview", projects: "Projects", research: "Research",
-  documents: "Documents", logos: "Logo Designs", cv: "My CV",
-  tools: "Software Tools", profile: "Profile & Skills", messages: "Messages",
+  overview: "Overview",
+  education: "Education",
+  experience: "Experience",
+  projects: "Projects",
+  research: "Research",
+  documents: "Documents",
+  logos: "Logo Designs",
+  cv: "My CV",
+  tools: "Software Tools",
+  profile: "Profile & Skills",
+  messages: "Messages",
 };
 
 $$(".side-link").forEach(link => {
@@ -272,6 +281,173 @@ async function loadRecentMessages() {
     toast("Message deleted"); loadRecentMessages(); loadStats(); loadMessages();
   }));
 }
+
+/* ============================================================
+   EDUCATION MANAGEMENT
+   ============================================================ */
+async function loadEducation() {
+  const { data, error } = await supabase.from("education").select("*").order("sort_order");
+  if (error) return;
+  const list = $("#educationList");
+  if (!data?.length) { list.innerHTML = `<p class="muted text-center p-4">No education added yet.</p>`; return; }
+
+  list.innerHTML = data.map(e => `
+    <div class="admin-item">
+      <div class="admin-item-body">
+        <h4>${esc(e.title)}</h4>
+        <span class="muted small ms-2">${esc(e.institution)}</span><br>
+        <span class="status-pill pub">${esc(e.period || "No date")}</span>
+      </div>
+      <div class="admin-item-actions">
+        <button class="btn-icon" data-edit-edu="${e.id}"><i class="bi bi-pencil"></i></button>
+        <button class="btn-icon danger" data-del-edu="${e.id}"><i class="bi bi-trash"></i></button>
+      </div>
+    </div>`).join("");
+
+  $$("[data-edit-edu]").forEach(b => b.addEventListener("click", () => {
+    const e = data.find(x => x.id === b.dataset.editEdu);
+    openEducationModal(e);
+  }));
+  $$("[data-del-edu]").forEach(b => b.addEventListener("click", async () => {
+    const e = data.find(x => x.id === b.dataset.delEdu);
+    if (!await confirmAction("Delete Education?", `"${e.title}" will be removed.`)) return;
+    await supabase.from("education").delete().eq("id", e.id);
+    toast("Education deleted"); loadEducation();
+  }));
+}
+
+function openEducationModal(e) {
+  const form = $("#educationForm");
+  resetForm(form);
+  if (e) {
+    form.querySelector("input[name=id]").value = e.id;
+    form.querySelector("input[name=title]").value = e.title || "";
+    form.querySelector("input[name=institution]").value = e.institution || "";
+    form.querySelector("input[name=period]").value = e.period || "";
+    form.querySelector("input[name=sort_order]").value = e.sort_order || 1;
+  }
+  new bootstrap.Modal($("#educationModal")).show();
+}
+
+$("#educationForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const form = ev.currentTarget;
+  const fd   = new FormData(form);
+  const id   = fd.get("id");
+  const btn  = form.querySelector("button[type=submit]");
+
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Saving…`;
+
+  try {
+    const payload = {
+      title:       (fd.get("title") || "").toString().trim(),
+      institution: (fd.get("institution") || "").toString().trim(),
+      period:      (fd.get("period") || "").toString().trim() || null,
+      sort_order:  parseInt(fd.get("sort_order")) || 1,
+    };
+
+    if (id) await supabase.from("education").update(payload).eq("id", id);
+    else    await supabase.from("education").insert(payload);
+
+    toast("Education saved");
+    bootstrap.Modal.getInstance($("#educationModal")).hide();
+    loadEducation();
+  } catch (err) {
+    console.error(err);
+    toast(err.message, "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Save Education";
+  }
+});
+
+/* ============================================================
+   EXPERIENCE MANAGEMENT
+   ============================================================ */
+async function loadExperience() {
+  const { data, error } = await supabase.from("experience").select("*").order("sort_order");
+  if (error) return;
+  const list = $("#experienceList");
+  if (!data?.length) { list.innerHTML = `<p class="muted text-center p-4">No experience added yet.</p>`; return; }
+
+  list.innerHTML = data.map(ex => `
+    <div class="admin-item">
+      <div class="admin-item-body">
+        <h4>${esc(ex.role)}</h4>
+        <span class="muted small ms-2">${esc(ex.company)}</span><br>
+        <span class="status-pill pub">${esc(ex.duration || "No date")}</span>
+      </div>
+      <div class="admin-item-actions">
+        <button class="btn-icon" data-edit-exp="${ex.id}"><i class="bi bi-pencil"></i></button>
+        <button class="btn-icon danger" data-del-exp="${ex.id}"><i class="bi bi-trash"></i></button>
+      </div>
+    </div>`).join("");
+
+  $$("[data-edit-exp]").forEach(b => b.addEventListener("click", () => {
+    const ex = data.find(x => x.id === b.dataset.editExp);
+    openExperienceModal(ex);
+  }));
+  $$("[data-del-exp]").forEach(b => b.addEventListener("click", async () => {
+    const ex = data.find(x => x.id === b.dataset.delExp);
+    if (!await confirmAction("Delete Experience?", `"${ex.role}" will be removed.`)) return;
+    await supabase.from("experience").delete().eq("id", ex.id);
+    toast("Experience deleted"); loadExperience();
+  }));
+}
+
+function openExperienceModal(ex) {
+  const form = $("#experienceForm");
+  resetForm(form);
+  if (ex) {
+    form.querySelector("input[name=id]").value = ex.id;
+    form.querySelector("input[name=role]").value = ex.role || "";
+    form.querySelector("input[name=company]").value = ex.company || "";
+    form.querySelector("input[name=duration]").value = ex.duration || "";
+    form.querySelector("input[name=location]").value = ex.location || "";
+    form.querySelector("input[name=sort_order]").value = ex.sort_order || 1;
+    form.querySelector("textarea[name=bullet_points]").value = (ex.bullet_points || []).join(", ");
+  }
+  new bootstrap.Modal($("#experienceModal")).show();
+}
+
+$("#experienceForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const form = ev.currentTarget;
+  const fd   = new FormData(form);
+  const id   = fd.get("id");
+  const btn  = form.querySelector("button[type=submit]");
+
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Saving…`;
+
+  try {
+    const bpRaw = (fd.get("bullet_points") || "").toString();
+    const bullet_points = bpRaw.split(",").map(s=>s.trim()).filter(Boolean);
+
+    const payload = {
+      role:          (fd.get("role") || "").toString().trim(),
+      company:       (fd.get("company") || "").toString().trim(),
+      duration:      (fd.get("duration") || "").toString().trim() || null,
+      location:      (fd.get("location") || "").toString().trim() || null,
+      sort_order:    parseInt(fd.get("sort_order")) || 1,
+      bullet_points: bullet_points,
+    };
+
+    if (id) await supabase.from("experience").update(payload).eq("id", id);
+    else    await supabase.from("experience").insert(payload);
+
+    toast("Experience saved");
+    bootstrap.Modal.getInstance($("#experienceModal")).hide();
+    loadExperience();
+  } catch (err) {
+    console.error(err);
+    toast(err.message, "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Save Experience";
+  }
+});
 
 /* ============================================================
    PROJECTS
