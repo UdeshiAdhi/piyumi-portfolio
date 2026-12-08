@@ -200,7 +200,6 @@ async function compressImage(file, maxW = 1600, quality = 0.85) {
   );
 }
 
-/* මේක තමයි අලුත්, 400 Error එක හදන Upload function එක (Supabase නිල ක්‍රමය) */
 async function uploadWithProgress(bucket, file, path, progressEl, labelEl) {
   const wrap = progressEl?.closest(".progress-wrap");
   if (wrap) wrap.hidden = false;
