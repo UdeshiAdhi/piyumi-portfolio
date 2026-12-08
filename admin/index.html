@@ -36,18 +36,21 @@
 
     <form id="loginForm" class="mt-4" autocomplete="on">
       <div class="mb-3">
-        <label class="form-label">Email</label>
-        <input type="email" name="email" class="form-control" required autocomplete="email">
+        <label class="form-label w-100">
+          Email
+          <input type="email" name="email" class="form-control" required autocomplete="email">
+        </label>
       </div>
       <div class="mb-3">
-        <label class="form-label">Password</label>
-        <div class="pw-wrap">
-          <input type="password" name="password" class="form-control" required
-                 minlength="8" autocomplete="current-password">
-          <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">
-            <i class="bi bi-eye"></i>
-          </button>
-        </div>
+        <label class="form-label w-100">
+          Password
+          <div class="pw-wrap">
+            <input type="password" name="password" class="form-control" required minlength="8" autocomplete="current-password">
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+        </label>
       </div>
       <div id="loginStatus" class="form-status mb-3"></div>
       <button type="submit" class="btn btn-emerald w-100 btn-lg">
@@ -82,14 +85,20 @@
       <a href="#" class="side-link active" data-panel="overview">
         <i class="bi bi-grid-1x2-fill"></i><span>Overview</span>
       </a>
+      <a href="#" class="side-link" data-panel="education">
+        <i class="bi bi-mortarboard-fill"></i><span>Education</span>
+      </a>
+      <a href="#" class="side-link" data-panel="experience">
+        <i class="bi bi-briefcase-fill"></i><span>Experience</span>
+      </a>
       <a href="#" class="side-link" data-panel="projects">
-        <i class="bi bi-briefcase-fill"></i><span>Projects</span>
+        <i class="bi bi-folder-fill"></i><span>Projects</span>
       </a>
       <a href="#" class="side-link" data-panel="research">
         <i class="bi bi-journal-text"></i><span>Research</span>
       </a>
       <a href="#" class="side-link" data-panel="documents">
-        <i class="bi bi-folder-fill"></i><span>Documents</span>
+        <i class="bi bi-file-earmark-text-fill"></i><span>Documents</span>
       </a>
       <a href="#" class="side-link" data-panel="logos">
         <i class="bi bi-palette-fill"></i><span>Logo Designs</span>
@@ -136,7 +145,6 @@
       </div>
     </header>
 
-    <!-- toast container -->
     <div id="toastBox" class="toast-box"></div>
 
     <!-- =================== PANEL: OVERVIEW =================== -->
@@ -165,6 +173,28 @@
           </table>
         </div>
       </div>
+    </section>
+
+    <!-- =================== PANEL: EDUCATION =================== -->
+    <section class="panel" id="panel-education">
+      <div class="panel-toolbar">
+        <p class="muted mb-0">Manage your education timeline.</p>
+        <button class="btn btn-emerald" data-open="educationModal">
+          <i class="bi bi-plus-lg me-1"></i> Add Education
+        </button>
+      </div>
+      <div id="educationList" class="admin-list"></div>
+    </section>
+
+    <!-- =================== PANEL: EXPERIENCE =================== -->
+    <section class="panel" id="panel-experience">
+      <div class="panel-toolbar">
+        <p class="muted mb-0">Manage your work experience timeline.</p>
+        <button class="btn btn-emerald" data-open="experienceModal">
+          <i class="bi bi-plus-lg me-1"></i> Add Experience
+        </button>
+      </div>
+      <div id="experienceList" class="admin-list"></div>
     </section>
 
     <!-- =================== PANEL: PROJECTS =================== -->
@@ -253,58 +283,70 @@
         <form id="profileForm">
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="form-label">Full Name</label>
-              <input name="full_name" class="form-control" required>
+              <label class="form-label w-100">Full Name
+                <input name="full_name" class="form-control" required>
+              </label>
             </div>
             <div class="col-md-6">
-              <label class="form-label">Headline</label>
-              <input name="headline" class="form-control">
+              <label class="form-label w-100">Headline
+                <input name="headline" class="form-control">
+              </label>
             </div>
             <div class="col-12">
-              <label class="form-label">Hero Intro</label>
-              <textarea name="hero_intro" rows="2" class="form-control"></textarea>
+              <label class="form-label w-100">Hero Intro
+                <textarea name="hero_intro" rows="2" class="form-control"></textarea>
+              </label>
             </div>
             <div class="col-12">
-              <label class="form-label">About Text</label>
-              <textarea name="about_text" rows="3" class="form-control"></textarea>
+              <label class="form-label w-100">About Text
+                <textarea name="about_text" rows="3" class="form-control"></textarea>
+              </label>
             </div>
             <div class="col-md-6">
-              <label class="form-label">Email</label>
-              <input name="email" type="email" class="form-control">
+              <label class="form-label w-100">Email
+                <input name="email" type="email" class="form-control">
+              </label>
             </div>
             <div class="col-md-3">
-              <label class="form-label">Phone 1</label>
-              <input name="phone1" class="form-control">
+              <label class="form-label w-100">Phone 1
+                <input name="phone1" class="form-control">
+              </label>
             </div>
             <div class="col-md-3">
-              <label class="form-label">Phone 2</label>
-              <input name="phone2" class="form-control">
+              <label class="form-label w-100">Phone 2
+                <input name="phone2" class="form-control">
+              </label>
             </div>
             <div class="col-12">
-              <label class="form-label">Address</label>
-              <input name="address" class="form-control">
+              <label class="form-label w-100">Address
+                <input name="address" class="form-control">
+              </label>
             </div>
             <div class="col-md-6">
-              <label class="form-label">LinkedIn URL</label>
-              <input name="linkedin_url" type="url" class="form-control">
+              <label class="form-label w-100">LinkedIn URL
+                <input name="linkedin_url" type="url" class="form-control">
+              </label>
             </div>
             <div class="col-md-6">
-              <label class="form-label">GitHub URL</label>
-              <input name="github_url" type="url" class="form-control">
+              <label class="form-label w-100">GitHub URL
+                <input name="github_url" type="url" class="form-control">
+              </label>
             </div>
             <div class="col-12">
-              <label class="form-label">Interests (comma separated)</label>
-              <input name="interests" class="form-control">
+              <label class="form-label w-100">Interests (comma separated)
+                <input name="interests" class="form-control">
+              </label>
             </div>
             <div class="col-12">
-              <label class="form-label">Profile Image</label>
-              <div class="d-flex align-items-center gap-3 flex-wrap">
-                <img id="profilePreview" class="profile-thumb" alt="">
-                <label class="btn btn-ghost mb-0" for="profileImageInput">
-                  <i class="bi bi-image me-1"></i> Change image
-                  <input type="file" id="profileImageInput" accept="image/jpeg,image/png,image/webp" hidden>
-                </label>
-              </div>
+              <label class="form-label w-100">Profile Image
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                  <img id="profilePreview" class="profile-thumb" alt="">
+                  <label class="btn btn-ghost mb-0" for="profileImageInput">
+                    <i class="bi bi-image me-1"></i> Change image
+                    <input type="file" id="profileImageInput" accept="image/jpeg,image/png,image/webp" hidden>
+                  </label>
+                </div>
+              </label>
             </div>
           </div>
           <div class="mt-4 d-flex gap-2 align-items-center">
@@ -320,12 +362,14 @@
         <h3 class="panel-block-title">Skills</h3>
         <form id="skillForm" class="row g-2 align-items-end">
           <div class="col-md-5">
-            <label class="form-label">Category</label>
-            <input name="category" class="form-control" required placeholder="e.g. Programming Languages">
+            <label class="form-label w-100">Category
+              <input name="category" class="form-control" required placeholder="e.g. Programming Languages">
+            </label>
           </div>
           <div class="col-md-5">
-            <label class="form-label">Skill</label>
-            <input name="name" class="form-control" required placeholder="e.g. Java">
+            <label class="form-label w-100">Skill
+              <input name="name" class="form-control" required placeholder="e.g. Java">
+            </label>
           </div>
           <div class="col-md-2">
             <button class="btn btn-emerald w-100">Add</button>
@@ -347,8 +391,60 @@
 </div>
 
 <!-- ============================================================
-     MODALS — one per module
+     MODALS
      ============================================================ -->
+
+<!-- EDUCATION MODAL -->
+<div class="modal fade" id="educationModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content admin-modal" id="educationForm">
+      <div class="modal-header">
+        <h5 class="modal-title">Education</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" name="id">
+        <div class="row g-3">
+          <div class="col-12"><label class="form-label w-100">Title <input name="title" class="form-control" required></label></div>
+          <div class="col-12"><label class="form-label w-100">Institution <input name="institution" class="form-control" required></label></div>
+          <div class="col-md-6"><label class="form-label w-100">Period (e.g. 2021 - 2024) <input name="period" class="form-control"></label></div>
+          <div class="col-md-6"><label class="form-label w-100">Sort Order (1, 2, 3...) <input name="sort_order" type="number" class="form-control" value="1"></label></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-emerald">Save Education</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- EXPERIENCE MODAL -->
+<div class="modal fade" id="experienceModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content admin-modal" id="experienceForm">
+      <div class="modal-header">
+        <h5 class="modal-title">Experience</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" name="id">
+        <div class="row g-3">
+          <div class="col-12"><label class="form-label w-100">Role / Position <input name="role" class="form-control" required></label></div>
+          <div class="col-12"><label class="form-label w-100">Company <input name="company" class="form-control" required></label></div>
+          <div class="col-md-6"><label class="form-label w-100">Duration <input name="duration" class="form-control" placeholder="e.g. 2023/12 - 2024/06"></label></div>
+          <div class="col-md-6"><label class="form-label w-100">Location <input name="location" class="form-control"></label></div>
+          <div class="col-md-6"><label class="form-label w-100">Sort Order <input name="sort_order" type="number" class="form-control" value="1"></label></div>
+          <div class="col-12"><label class="form-label w-100">Bullet Points (Comma separated) <textarea name="bullet_points" rows="2" class="form-control" placeholder="Task 1, Task 2"></textarea></label></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-emerald">Save Experience</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <!-- PROJECT MODAL -->
 <div class="modal fade" id="projectModal" tabindex="-1">
@@ -361,29 +457,16 @@
       <div class="modal-body">
         <input type="hidden" name="id">
         <div class="row g-3">
-          <div class="col-md-8"><label class="form-label">Title</label>
-            <input name="title" class="form-control" required></div>
-          <div class="col-md-4"><label class="form-label">Status</label>
-            <select name="status" class="form-control">
-              <option value="published">Published</option>
-              <option value="unpublished">Unpublished</option>
-            </select></div>
-          <div class="col-12"><label class="form-label">Description</label>
-            <textarea name="description" rows="3" class="form-control"></textarea></div>
-          <div class="col-12"><label class="form-label">Technologies (comma separated)</label>
-            <input name="technologies" class="form-control" placeholder="Java, MySQL"></div>
-          <div class="col-md-6"><label class="form-label">GitHub URL</label>
-            <input name="github_url" type="url" class="form-control"></div>
-          <div class="col-md-6"><label class="form-label">Live Demo URL</label>
-            <input name="demo_url" type="url" class="form-control"></div>
-          <div class="col-md-6"><label class="form-label">Cover Image</label>
-            <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="form-control">
-            <div class="thumb-wrap"><img class="upload-thumb" data-preview="image"></div></div>
-          <div class="col-md-6"><label class="form-label">Document (PDF/DOCX)</label>
-            <input type="file" name="document" accept=".pdf,.doc,.docx" class="form-control"></div>
+          <div class="col-md-8"><label class="form-label w-100">Title <input name="title" class="form-control" required></label></div>
+          <div class="col-md-4"><label class="form-label w-100">Status <select name="status" class="form-control"><option value="published">Published</option><option value="unpublished">Unpublished</option></select></label></div>
+          <div class="col-12"><label class="form-label w-100">Description <textarea name="description" rows="3" class="form-control"></textarea></label></div>
+          <div class="col-12"><label class="form-label w-100">Technologies (comma separated) <input name="technologies" class="form-control" placeholder="Java, MySQL"></label></div>
+          <div class="col-md-6"><label class="form-label w-100">GitHub URL <input name="github_url" type="url" class="form-control"></label></div>
+          <div class="col-md-6"><label class="form-label w-100">Live Demo URL <input name="demo_url" type="url" class="form-control"></label></div>
+          <div class="col-md-6"><label class="form-label w-100">Cover Image <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="form-control"><div class="thumb-wrap"><img class="upload-thumb" data-preview="image"></div></label></div>
+          <div class="col-md-6"><label class="form-label w-100">Document (PDF/DOCX) <input type="file" name="document" accept=".pdf,.doc,.docx" class="form-control"></label></div>
         </div>
-        <div class="progress-wrap mt-3" hidden><div class="progress">
-          <div class="progress-bar"></div></div></div>
+        <div class="progress-wrap mt-3" hidden><div class="progress"><div class="progress-bar"></div></div></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
@@ -404,28 +487,16 @@
       <div class="modal-body">
         <input type="hidden" name="id">
         <div class="row g-3">
-          <div class="col-md-8"><label class="form-label">Title</label>
-            <input name="title" class="form-control" required></div>
-          <div class="col-md-4"><label class="form-label">Status</label>
-            <select name="status" class="form-control">
-              <option value="published">Published</option>
-              <option value="unpublished">Unpublished</option>
-            </select></div>
-          <div class="col-12"><label class="form-label">Abstract</label>
-            <textarea name="abstract" rows="4" class="form-control"></textarea></div>
-          <div class="col-md-4"><label class="form-label">Category</label>
-            <input name="category" class="form-control" placeholder="Assignment / Paper / Article"></div>
-          <div class="col-md-4"><label class="form-label">Publication Date</label>
-            <input name="publication_date" type="date" class="form-control"></div>
-          <div class="col-md-4"><label class="form-label">Keywords (comma separated)</label>
-            <input name="keywords" class="form-control"></div>
-          <div class="col-md-6"><label class="form-label">Document (PDF/DOC/DOCX)</label>
-            <input type="file" name="file" accept=".pdf,.doc,.docx" class="form-control"></div>
-          <div class="col-md-6"><label class="form-label">External Link</label>
-            <input name="external_url" type="url" class="form-control"></div>
+          <div class="col-md-8"><label class="form-label w-100">Title <input name="title" class="form-control" required></label></div>
+          <div class="col-md-4"><label class="form-label w-100">Status <select name="status" class="form-control"><option value="published">Published</option><option value="unpublished">Unpublished</option></select></label></div>
+          <div class="col-12"><label class="form-label w-100">Abstract <textarea name="abstract" rows="4" class="form-control"></textarea></label></div>
+          <div class="col-md-4"><label class="form-label w-100">Category <input name="category" class="form-control" placeholder="Assignment / Paper / Article"></label></div>
+          <div class="col-md-4"><label class="form-label w-100">Publication Date <input name="publication_date" type="date" class="form-control"></label></div>
+          <div class="col-md-4"><label class="form-label w-100">Keywords (comma separated) <input name="keywords" class="form-control"></label></div>
+          <div class="col-md-6"><label class="form-label w-100">Document (PDF/DOC/DOCX) <input type="file" name="file" accept=".pdf,.doc,.docx" class="form-control"></label></div>
+          <div class="col-md-6"><label class="form-label w-100">External Link <input name="external_url" type="url" class="form-control"></label></div>
         </div>
-        <div class="progress-wrap mt-3" hidden><div class="progress">
-          <div class="progress-bar"></div></div></div>
+        <div class="progress-wrap mt-3" hidden><div class="progress"><div class="progress-bar"></div></div></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
@@ -446,22 +517,13 @@
       <div class="modal-body">
         <input type="hidden" name="id">
         <div class="row g-3">
-          <div class="col-12"><label class="form-label">Title</label>
-            <input name="title" class="form-control" required></div>
-          <div class="col-12"><label class="form-label">Description</label>
-            <textarea name="description" rows="2" class="form-control"></textarea></div>
-          <div class="col-md-6"><label class="form-label">Category</label>
-            <input name="category" class="form-control" placeholder="Certificate / Assignment"></div>
-          <div class="col-md-6"><label class="form-label">Visibility</label>
-            <select name="visibility" class="form-control">
-              <option value="published">Published (public)</option>
-              <option value="unpublished" selected>Private</option>
-            </select></div>
-          <div class="col-12"><label class="form-label">File</label>
-            <input type="file" name="file" accept=".pdf,.doc,.docx,image/jpeg,image/png,image/webp" class="form-control"></div>
+          <div class="col-12"><label class="form-label w-100">Title <input name="title" class="form-control" required></label></div>
+          <div class="col-12"><label class="form-label w-100">Description <textarea name="description" rows="2" class="form-control"></textarea></label></div>
+          <div class="col-md-6"><label class="form-label w-100">Category <input name="category" class="form-control" placeholder="Certificate / Assignment"></label></div>
+          <div class="col-md-6"><label class="form-label w-100">Visibility <select name="visibility" class="form-control"><option value="published">Published (public)</option><option value="unpublished" selected>Private</option></select></label></div>
+          <div class="col-12"><label class="form-label w-100">File <input type="file" name="file" accept=".pdf,.doc,.docx,image/jpeg,image/png,image/webp" class="form-control"></label></div>
         </div>
-        <div class="progress-wrap mt-3" hidden><div class="progress">
-          <div class="progress-bar"></div></div></div>
+        <div class="progress-wrap mt-3" hidden><div class="progress"><div class="progress-bar"></div></div></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
@@ -482,23 +544,13 @@
       <div class="modal-body">
         <input type="hidden" name="id">
         <div class="row g-3">
-          <div class="col-12"><label class="form-label">Title</label>
-            <input name="title" class="form-control" required></div>
-          <div class="col-md-6"><label class="form-label">Category</label>
-            <input name="category" class="form-control" placeholder="Logo"></div>
-          <div class="col-md-6"><label class="form-label">Status</label>
-            <select name="status" class="form-control">
-              <option value="published">Published</option>
-              <option value="unpublished">Unpublished</option>
-            </select></div>
-          <div class="col-12"><label class="form-label">Description</label>
-            <textarea name="description" rows="2" class="form-control"></textarea></div>
-          <div class="col-12"><label class="form-label">Image</label>
-            <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="form-control">
-            <div class="thumb-wrap"><img class="upload-thumb" data-preview="image"></div></div>
+          <div class="col-12"><label class="form-label w-100">Title <input name="title" class="form-control" required></label></div>
+          <div class="col-md-6"><label class="form-label w-100">Category <input name="category" class="form-control" placeholder="Logo"></label></div>
+          <div class="col-md-6"><label class="form-label w-100">Status <select name="status" class="form-control"><option value="published">Published</option><option value="unpublished">Unpublished</option></select></label></div>
+          <div class="col-12"><label class="form-label w-100">Description <textarea name="description" rows="2" class="form-control"></textarea></label></div>
+          <div class="col-12"><label class="form-label w-100">Image <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="form-control"><div class="thumb-wrap"><img class="upload-thumb" data-preview="image"></div></label></div>
         </div>
-        <div class="progress-wrap mt-3" hidden><div class="progress">
-          <div class="progress-bar"></div></div></div>
+        <div class="progress-wrap mt-3" hidden><div class="progress"><div class="progress-bar"></div></div></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
@@ -519,15 +571,10 @@
       <div class="modal-body">
         <input type="hidden" name="id">
         <div class="row g-3">
-          <div class="col-12"><label class="form-label">Name</label>
-            <input name="name" class="form-control" required></div>
-          <div class="col-12"><label class="form-label">Logo (image or URL)</label>
-            <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="form-control">
-            <input name="logo_url" class="form-control mt-2" placeholder="…or paste an image URL">
-            <div class="thumb-wrap"><img class="upload-thumb" data-preview="image"></div></div>
+          <div class="col-12"><label class="form-label w-100">Name <input name="name" class="form-control" required></label></div>
+          <div class="col-12"><label class="form-label w-100">Logo (image or URL) <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="form-control"><input name="logo_url" class="form-control mt-2" placeholder="…or paste an image URL"><div class="thumb-wrap"><img class="upload-thumb" data-preview="image"></div></label></div>
         </div>
-        <div class="progress-wrap mt-3" hidden><div class="progress">
-          <div class="progress-bar"></div></div></div>
+        <div class="progress-wrap mt-3" hidden><div class="progress"><div class="progress-bar"></div></div></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
